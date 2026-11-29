@@ -8,4 +8,4 @@ resources:
 images:
 - name: ghcr.io/ecofreshkase/telekom_maggy_discord_bot
   newName: ghcr.io/ecofreshkase/telekom_maggy_discord_bot
-  newTag: master-ac0242e
+  newTag: master-a777e3b
