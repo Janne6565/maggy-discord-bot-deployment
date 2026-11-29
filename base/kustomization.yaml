@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - pvc.yaml
+  - deployment.yaml
+  # Sealed with the cluster's public key; see docs/secrets.md.
+  - sealed-ghcr-pull-secret.yaml
+  - sealed-maggy-bot-token.yaml

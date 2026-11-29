@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maggy
+  labels:
+    app.kubernetes.io/name: maggy
+  annotations:
+    # Restart when the bot token is re-sealed.
+    reloader.stakater.com/auto: "true"
+spec:
+  # Exactly one: a second gateway connection would answer every slash command twice and both
+  # would write the same STORAGE.json. Recreate also frees the RWO volume before the new pod.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: maggy
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: maggy
+    spec:
+      # The source repo (EcoFreshKase/telekom_maggy_discord_bot) is private, so is its ghcr
+      # package. Token behind it: read:packages only. See docs/secrets.md.
+      imagePullSecrets:
+        - name: ghcr-pull-secret
+      securityContext:
+        runAsNonRoot: true
+        # Matches USER in the bot's Dockerfile.
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: bot
+          image: ghcr.io/ecofreshkase/telekom_maggy_discord_bot
+          env:
+            - name: BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: maggy-bot-token
+                  key: BOT_TOKEN
+          # The bot runs with /data as its working directory, so STORAGE.json and the
+          # downloaded lecture files (file_download/) land on the volume.
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 20m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: maggy-data
