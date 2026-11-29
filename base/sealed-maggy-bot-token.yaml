@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: maggy-bot-token
+  namespace: maggy-discord-bot
+spec:
+  encryptedData:
+    BOT_TOKEN: AgCDHUU48s6tq3pKSJPuYULBEy8jUYdDChnaWT/3uyEIiTf9aNhsyxEa74j9BCWbzkTW8r7Eaf1MgmJIYeLG+0i6z2PdzZ+1+1IbSxLrV5cA1kXCZ5YjtWg3FNJPS1o2+3tIYEUSvNRQ7de4Iw1hnTcT++WDz6J7fzePNFeyHfSx24l6qB8mj8CXmjYi+AGyiB50a9AIv60emk0u6oCpAuIYX0OyKoaqmOw3ZdMwHKHHqRv1AgfSWihnmN95qArMvLOljPnidSY0XEhBzF7F543faDVte4g+ed9D7YzBu9G+F0HSq4TWZIhEWWHEQ++c6JmV91/96Pa2mO3qAVsS+O/aInfdLzdxWu2MkC6IvxNuws8HwnxBedVekN8gmNH1RDcmLihbut0wJ/VhPmZYTs4RCqyPW0JMqvkx42RRUOKRvDfxYpUxXegP8Bfhv4UzjU5aXzitaxEYnVx3UxGKIMNvXm33O9do04v3ifqEKTwA0ncmCrPmfQA2z/+BDSNYjKDeQiuGjvYb+VfWOYNWyoVvbH5uDIC54ykCANw6Uy1W7/9ZQJxKrd4DFg/6yW3Yk8kNhapEXZfRQ0cFooJbfBwT0jKPd6TXSw1WwYkvwH0jN+nJQ6Xo9JIs7mq1Z25ZL6IdGx5MzOMuStQeW3YNTy0IIoDPOCLSiw8Gm0n5B/8lKBKSLhQpZpII0o1V4RQZzfGDGDGtgGPTA/yVvSP4xa/oTOPn+MGW0b+0NJuR0lS8eys9pGICT8imkAgQdJgq5KA2raQiF33gPqus0w04Ow6b31ikeK5mnyE=
+  template:
+    metadata:
+      name: maggy-bot-token
+      namespace: maggy-discord-bot
